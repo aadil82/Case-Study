@@ -1,0 +1,55 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: example-template
+  title: Custom File Creator Template
+  description: Example template demonstrating the custom file creation action
+  tags:
+    - example
+    - custom-action
+spec:
+  owner: user:guest
+  type: service
+
+  parameters:
+    - title: File Information
+      required:
+        - filename
+        - content
+      properties:
+        filename:
+          title: Filename
+          type: string
+          description: Name of the file to create (including extension)
+          default: example.txt
+          ui:autofocus: true
+        content:
+          title: File Content
+          type: string
+          description: Content to write to the file
+          ui:widget: textarea
+          ui:options:
+            rows: 10
+          default: |
+            Hello from Backstage!
+            
+            This file was created using a custom scaffolder action.
+            Action ID: my:custom:action
+
+  steps:
+    - id: create-file
+      name: Create File in Workspace
+      action: my:custom:action
+      input:
+        filename: ${{ parameters.filename }}
+        content: ${{ parameters.content }}
+
+  output:
+    text:
+      - title: Success!
+        content: |
+          File has been created successfully!
+          
+          **Filename:** `${{ parameters.filename }}`
+          
+          The file has been created in the workspace and is ready for use.
